@@ -1,0 +1,11 @@
+{
+    "python.defaultInterpreterPath": "c:/Users/KiTE/Desktop/My Projects/SmartCampusEvents/Nexus Flow/venv/Scripts/python.exe",
+    "python.analysis.extraPaths": [
+        "c:/Users/KiTE/Desktop/My Projects/SmartCampusEvents/Nexus Flow"
+    ],
+    "python.analysis.typeCheckingMode": "basic",
+    "python.analysis.autoImportCompletions": true,
+    "python.analysis.useLibraryCodeForTypes": true,
+    "python.analysis.venvPath": "c:/Users/KiTE/Desktop/My Projects/SmartCampusEvents/Nexus Flow",
+    "python.analysis.venv": "venv"
+}
