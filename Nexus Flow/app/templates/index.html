@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero-section">
+    <div class="hero-badge">⚡ Nexus Flow</div>
+    <h1 class="hero-title">Discover, Create &<br>Manage Campus Events</h1>
+    <p class="hero-subtitle">The all-in-one platform for organizers and students. Create memorable events, register
+        instantly, and never miss what's happening on campus.</p>
+
+    <div class="hero-buttons d-flex justify-content-center gap-3 flex-wrap">
+        <a href="{{ url_for('auth.register') }}" class="btn btn-glow btn-lg">🚀 Get Started Free</a>
+        <a href="{{ url_for('main.dashboard') }}" class="btn btn-outline-light btn-lg">Browse Events →</a>
+    </div>
+
+    <div class="hero-stats">
+        <div class="stat-item">
+            <div class="stat-number">100+</div>
+            <div class="stat-label">Events Created</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">500+</div>
+            <div class="stat-label">Registrations</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">50+</div>
+            <div class="stat-label">Organizers</div>
+        </div>
+    </div>
+
+    <div class="hero-features">
+        <a href="{{ url_for('auth.register') }}" class="feature-card feature-link">
+            <div class="feature-icon">📅</div>
+            <h5>Create Events</h5>
+            <p>Sign up as an Organizer and publish events with full details — title, venue, date, and description.</p>
+        </a>
+        <a href="{{ url_for('main.dashboard') }}" class="feature-card feature-link">
+            <div class="feature-icon">⚡</div>
+            <h5>Register Instantly</h5>
+            <p>Browse upcoming events on the dashboard and register with a single click. It's that simple.</p>
+        </a>
+        <a href="{{ url_for('main.dashboard') }}" class="feature-card feature-link">
+            <div class="feature-icon">📊</div>
+            <h5>Track Everything</h5>
+            <p>Monitor your registrations, view live attendee counts, and manage events effortlessly.</p>
+        </a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,157 @@
+﻿.\venv\Scripts\python
+.exe : test_capacity_
+sold_out (tests.test_
+flow.SystemTestCase.t
+est_capacity_sold_out
+) ... C:\Users\KiTE\D
+esktop\My Projects\Sm
+artCampusEvents\Nexus
+ Flow\venv\Lib\site-p
+ackages\sqlalchemy\sq
+l\schema.py:3624: 
+DeprecationWarning: d
+atetime.datetime.utcn
+ow() is deprecated 
+and scheduled for 
+removal in a future 
+version. Use 
+timezone-aware 
+objects to represent 
+datetimes in UTC: dat
+etime.datetime.now(da
+tetime.UTC).
+At line:1 char:18
++ ... exus Flow"; .\v
+env\Scripts\python.ex
+e -m unittest 
+tests.test_flow -v  
+...
++                 ~~~
+~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~
+    + CategoryInfo   
+           : NotSpe  
+  cified: (test_ca   
+ pacity_s...(date    
+time.UTC).:Strin    
+g) [], RemoteExc    
+eption
+    + FullyQualified 
+   ErrorId : Native  
+  CommandError
+ 
+  return util.wrap_ca
+llable(lambda ctx: 
+fn(), fn)  # type: 
+ignore
+C:\Users\KiTE\Desktop
+\My Projects\SmartCam
+pusEvents\Nexus Flow\
+venv\Lib\site-package
+s\flask_sqlalchemy\qu
+ery.py:30: 
+LegacyAPIWarning: 
+The Query.get() 
+method is considered 
+legacy as of the 1.x 
+series of SQLAlchemy 
+and becomes a legacy 
+construct in 2.0. 
+The method is now 
+available as 
+Session.get() 
+(deprecated since: 
+2.0) (Background on 
+SQLAlchemy 2.0 at: ht
+tps://sqlalche.me/e/b
+8d9)
+  rv = 
+self.get(ident)
+C:\Users\KiTE\Desktop
+\My Projects\SmartCam
+pusEvents\Nexus 
+Flow\app\main.py:77: 
+DeprecationWarning: d
+atetime.datetime.utcn
+ow() is deprecated 
+and scheduled for 
+removal in a future 
+version. Use 
+timezone-aware 
+objects to represent 
+datetimes in UTC: dat
+etime.datetime.now(da
+tetime.UTC).
+  query = Event.query
+.filter(Event.date 
+>= datetime.utcnow())
+ok
+test_full_flow (tests
+.test_flow.SystemTest
+Case.test_full_flow) 
+... C:\Users\KiTE\Des
+ktop\My Projects\Smar
+tCampusEvents\Nexus F
+low\app\main.py:202: 
+LegacyAPIWarning: 
+The Query.get() 
+method is considered 
+legacy as of the 1.x 
+series of SQLAlchemy 
+and becomes a legacy 
+construct in 2.0. 
+The method is now 
+available as 
+Session.get() 
+(deprecated since: 
+2.0) (Background on 
+SQLAlchemy 2.0 at: ht
+tps://sqlalche.me/e/b
+8d9)
+  event = Event.query
+.get(event_id)
+C:\Users\KiTE\Desktop
+\My Projects\SmartCam
+pusEvents\Nexus Flow\
+app\main.py:167: 
+DeprecationWarning: d
+atetime.datetime.utcn
+ow() is deprecated 
+and scheduled for 
+removal in a future 
+version. Use 
+timezone-aware 
+objects to represent 
+datetimes in UTC: dat
+etime.datetime.now(da
+tetime.UTC).
+  existing_reg.timest
+amp = 
+datetime.utcnow()
+ok
+
+---------------------
+---------------------
+---------------------
+-------
+Ran 2 tests in 1.747s
+
+OK
+Failed to send email: [WinError 10061] No connection could be made because the target machine actively refused it
+Failed to send email: [WinError 10061] No connection could be made because the target machine actively refused it
+Failed to send email: [WinError 10061] No connection could be made because the target machine actively refused it
+Failed to send email: [WinError 10061] No connection could be made because the target machine actively refused it
+Failed to send email: [WinError 10061] No connection could be made because the target machine actively refused it
+<sys>:0: 
+ResourceWarning: 
+unclosed database in 
+<sqlite3.Connection 
+object at 
+0x000001A274C76110>
+<sys>:0: 
+ResourceWarning: 
+unclosed database in 
+<sqlite3.Connection 
+object at 
+0x000001A2760357B0>

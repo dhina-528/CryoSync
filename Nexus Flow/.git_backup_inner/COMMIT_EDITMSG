@@ -1,0 +1,52 @@
+
+# Please enter the commit message for your changes. Lines starting
+# with '#' will be ignored, and an empty message aborts the commit.
+#
+# On branch master
+# Changes to be committed:
+#	modified:   .vscode/settings.json
+#	modified:   app/events.py
+#	modified:   pyrightconfig.json
+#	new file:   test_env.py
+#
+# Changes not staged for commit:
+#	modified:   .vscode/settings.json
+#	modified:   app/__init__.py
+#	modified:   app/admin.py
+#	modified:   app/email.py
+#	modified:   app/events.py
+#	modified:   app/forms.py
+#	modified:   app/main.py
+#	modified:   app/static/style.css
+#	deleted:    app/static/uploads/4d7a8a21df7a4d0fab8fe78a63c0afae.png
+#	deleted:    app/static/uploads/d55a18673b944b30a98821f364f206e5.png
+#	deleted:    app/static/uploads/faad6fda57854a5986ec75f8ac5dcb99.png
+#	modified:   app/templates/admin/dashboard.html
+#	modified:   app/templates/auth/login.html
+#	modified:   app/templates/auth/register.html
+#	modified:   app/templates/base.html
+#	modified:   app/templates/dashboard.html
+#	modified:   app/templates/events/checkin.html
+#	modified:   app/templates/events/create_event.html
+#	modified:   app/templates/events/event_detail.html
+#	modified:   app/templates/events/my_events.html
+#	modified:   app/templates/events/ticket.html
+#	modified:   app/templates/index.html
+#	modified:   app/templates/my_registrations.html
+#	modified:   app/templates/profile.html
+#	modified:   pyrightconfig.json
+#	modified:   tests/test_flow.py
+#
+# Untracked files:
+#	.pyre_configuration
+#	app/templates/events/email_attendees.html
+#	diagnostics.py
+#	flow_test_output.txt
+#	seed_events.py
+#	test_admin.py
+#	test_interactions.py
+#	test_out.txt
+#	test_results.txt
+#	test_results_utf8.txt
+#	test_routes.py
+#

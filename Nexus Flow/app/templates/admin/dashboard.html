@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — Nexus Flow{% endblock %}
+{% block content %}
+<div class="hero-section py-4">
+    <h1 class="hero-title fs-2">🛡️ Admin Dashboard</h1>
+    <p class="hero-subtitle">Manage users, events, and platform activity</p>
+</div>
+
+<!-- Stats Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="card text-center p-3">
+            <div class="admin-stat-icon">👥</div>
+            <h3 class="mt-1 admin-stat-number-accent">{{ stats.users }}</h3>
+            <small class="text-muted">Users</small>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card text-center p-3">
+            <div class="admin-stat-icon">🎪</div>
+            <h3 class="mt-1 admin-stat-number-cyan">{{ stats.events }}</h3>
+            <small class="text-muted">Events</small>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card text-center p-3">
+            <div class="admin-stat-icon">🎫</div>
+            <h3 class="mt-1 admin-stat-number-emerald">{{ stats.registrations }}</h3>
+            <small class="text-muted">Registrations</small>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card text-center p-3">
+            <div class="admin-stat-icon">💬</div>
+            <h3 class="mt-1 admin-stat-number-rose">{{ stats.comments }}</h3>
+            <small class="text-muted">Comments</small>
+        </div>
+    </div>
+</div>
+
+<!-- Users Table -->
+<div class="card mb-4">
+    <div class="card-body">
+        <h4 class="mb-3">👥 All Users</h4>
+        <div class="table-responsive">
+            <table class="table table-dark table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ user.id }}</td>
+                        <td>{{ user.username }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>
+                            <form action="{{ url_for('admin.change_role', user_id=user.id) }}" method="POST"
+                                class="inline-form" data-loading-submit="true">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <select name="role" onchange="this.form.submit()" class="form-select form-select-sm admin-role-select">
+                                    <option value="student" {{ 'selected' if user.role=='student' }}>Student</option>
+                                    <option value="organizer" {{ 'selected' if user.role=='organizer' }}>Organizer
+                                    </option>
+                                    <option value="admin" {{ 'selected' if user.role=='admin' }}>Admin</option>
+                                </select>
+                            </form>
+                        </td>
+                        <td>
+                            {% if not user.is_admin %}
+                            <form action="{{ url_for('admin.delete_user', user_id=user.id) }}" method="POST"
+                                class="inline-form" data-loading-submit="true">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button type="submit" class="btn btn-sm btn-soft-danger"
+                                    onclick="return confirm('Delete user {{ user.username }}?')">🗑️</button>
+                            </form>
+                            {% else %}
+                            <span class="badge badge-protected">Protected</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Events Table -->
+<div class="card mb-4">
+    <div class="card-body">
+        <h4 class="mb-3">🎪 All Events</h4>
+        <div class="table-responsive">
+            <table class="table table-dark table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Organizer</th>
+                        <th>Date</th>
+                        <th>Registrations</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for event in events %}
+                    <tr>
+                        <td>{{ event.id }}</td>
+                        <td><a href="{{ url_for('events.event_detail', event_id=event.id) }}"
+                                class="link-accent">{{ event.title }}</a></td>
+                        <td>{{ event.organizer.username }}</td>
+                        <td>{{ event.date.strftime('%b %d, %Y') }}</td>
+                        <td>{{ event.registered_count }}</td>
+                        <td>
+                            <form action="{{ url_for('admin.delete_event', event_id=event.id) }}" method="POST"
+                                class="inline-form" data-loading-submit="true">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button type="submit" class="btn btn-sm btn-soft-danger"
+                                    onclick="return confirm('Delete event?')">🗑️</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

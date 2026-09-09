@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>📋 My Events</h1>
+    <a href="{{ url_for('events.create_event') }}" class="btn btn-glow">✨ Create Event</a>
+</div>
+
+<!-- Analytics Dashboard -->
+{% if events %}
+<div id="organizerStatsLoading" class="empty-state mb-4">
+    <div class="empty-state-icon">📊</div>
+    <div class="empty-state-title">Loading organizer insights...</div>
+    <p class="empty-state-text">We are preparing your event analytics.</p>
+</div>
+<div class="row mb-5">
+    <div class="col-md-6 mb-4">
+        <div class="card glass-card h-100">
+            <div class="card-body">
+                <h5 class="card-title">📊 Registrations per Event</h5>
+                <canvas id="eventsChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card glass-card h-100">
+            <div class="card-body">
+                <h5 class="card-title">📈 Activity (Last 7 Days)</h5>
+                <canvas id="timelineChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<div class="row">
+    {% for event in events %}
+    <div class="col-md-6 mb-4">
+        <div class="card glass-card h-100">
+            <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <span class="badge bg-accent category-badge">{{ event.category|upper }}</span>
+                    {% if event.capacity %}
+                    <span class="badge badge-spots category-badge">
+                        👥 {{ event.registered_count }}/{{ event.capacity }}
+                    </span>
+                    {% else %}
+                    <span class="badge badge-spots category-badge">
+                        👥 {{ event.registered_count }} registered
+                    </span>
+                    {% endif %}
+                </div>
+                <h3 class="card-title">{{ event.title }}</h3>
+                <h6 class="card-subtitle mb-2 text-muted">📅 {{ event.date.strftime('%B %d, %Y') }} · 📍 {{ event.venue
+                    }}</h6>
+                <p class="card-text flex-grow-1">{{ event.description[:120] }}{% if event.description|length > 120
+                    %}...{% endif %}</p>
+                <div class="d-flex gap-2 mt-auto">
+                    <a href="{{ url_for('events.event_detail', event_id=event.id) }}"
+                        class="btn btn-outline-light btn-sm flex-grow-1">View</a>
+                    <a href="{{ url_for('events.edit_event', event_id=event.id) }}"
+                        class="btn btn-outline-warning btn-sm">✏️ Edit</a>
+                    <form action="{{ url_for('events.delete_event', event_id=event.id) }}" method="POST"
+                        onsubmit="return confirm('Delete this event?');" class="d-inline" data-loading-submit="true">
+                        <button type="submit" class="btn btn-outline-danger btn-sm">🗑️</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12 py-4">
+        <div class="empty-state">
+            <div class="empty-state-icon">🗂️</div>
+            <div class="empty-state-title">No events created yet</div>
+            <p class="empty-state-text">Start with your first event to build engagement on campus.</p>
+            <a href="{{ url_for('events.create_event') }}" class="btn btn-glow mt-2">Create Your First Event</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const loadingEl = document.getElementById('organizerStatsLoading');
+
+        fetch('/events/api/organizer/stats')
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    if (loadingEl) {
+                        loadingEl.classList.remove('mb-4');
+                        loadingEl.querySelector('.empty-state-title').textContent = 'Unable to load analytics';
+                        loadingEl.querySelector('.empty-state-text').textContent = data.error;
+                    }
+                    return;
+                }
+
+                if (loadingEl) {
+                    loadingEl.style.display = 'none';
+                }
+
+                // Event Registrations Bar Chart
+                const ctx1 = document.getElementById('eventsChart').getContext('2d');
+                new Chart(ctx1, {
+                    type: 'bar',
+                    data: {
+                        labels: data.event_labels,
+                        datasets: [{
+                            label: 'Registrations',
+                            data: data.event_data,
+                            backgroundColor: 'rgba(124, 58, 237, 0.5)',
+                            borderColor: 'rgba(124, 58, 237, 1)',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: { legend: { display: false } },
+                        scales: { y: { beginAtZero: true, ticks: { color: '#a0aec0' } }, x: { ticks: { color: '#a0aec0' } } }
+                    }
+                });
+
+                // Timeline Line Chart
+                const ctx2 = document.getElementById('timelineChart').getContext('2d');
+                new Chart(ctx2, {
+                    type: 'line',
+                    data: {
+                        labels: data.timeline_labels,
+                        datasets: [{
+                            label: 'New Signups',
+                            data: data.timeline_data,
+                            borderColor: '#06b6d4',
+                            backgroundColor: 'rgba(6, 182, 212, 0.1)',
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: { legend: { display: false } },
+                        scales: { y: { beginAtZero: true, ticks: { color: '#a0aec0' } }, x: { ticks: { color: '#a0aec0' } } }
+                    }
+                });
+            })
+            .catch(err => {
+                console.error('Error fetching stats:', err);
+                if (loadingEl) {
+                    loadingEl.classList.remove('mb-4');
+                    loadingEl.querySelector('.empty-state-title').textContent = 'Unable to load analytics';
+                    loadingEl.querySelector('.empty-state-text').textContent = 'Please refresh the page and try again.';
+                }
+            });
+    });
+</script>
+{% endblock %}

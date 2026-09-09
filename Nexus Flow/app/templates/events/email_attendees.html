@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card glass-card">
+            <div class="card-body p-4">
+                <h2 class="card-title mb-1">📣 Email Attendees</h2>
+                <p class="text-muted mb-4">Send a message to registered attendees for <strong>{{ event.title }}</strong>.</p>
+
+                <form method="POST" action="" data-loading-submit="true">
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        {{ form.subject.label(class="form-label") }}
+                        {{ form.subject(class="form-control", placeholder="e.g. Venue update / Reminder") }}
+                        <small class="field-help">Use a clear subject so attendees notice important updates quickly.</small>
+                        {% for error in form.subject.errors %}
+                        <div class="field-error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.message.label(class="form-label") }}
+                        {{ form.message(class="form-control", rows=7, placeholder="Write your update for attendees...") }}
+                        <small class="field-help">Include exact time, location, and any preparation instructions.</small>
+                        {% for error in form.message.errors %}
+                        <div class="field-error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="d-flex gap-2 form-actions">
+                        {{ form.submit(class="btn btn-glow") }}
+                        <a href="{{ url_for('events.event_detail', event_id=event.id) }}" class="btn btn-outline-light">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header mb-4">
+    <h1>🎫 My Registrations</h1>
+</div>
+<div class="card glass-card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table mb-0">
+                <thead>
+                    <tr>
+                        <th>Event</th>
+                        <th>Category</th>
+                        <th>Date</th>
+                        <th>Venue</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for reg in registrations %}
+                    <tr>
+                        <td><a href="{{ url_for('events.event_detail', event_id=reg.event.id) }}" class="registration-link">{{ reg.event.title }}</a></td>
+                        <td><span class="badge bg-accent">{{ reg.event.category|upper }}</span></td>
+                        <td>📅 {{ reg.event.date.strftime('%b %d, %Y') }}</td>
+                        <td>📍 {{ reg.event.venue }}</td>
+                        <td>
+                            {% if reg.status == 'registered' %}
+                            <span class="badge bg-success">✅ Registered</span>
+                            {% elif reg.status == 'cancelled' %}
+                            <span class="badge status-cancelled">Cancelled</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if reg.status == 'registered' %}
+                            <form action="{{ url_for('main.cancel_registration', event_id=reg.event.id) }}"
+                                method="POST" class="inline-form" data-loading-submit="true">
+                                <button type="submit" class="btn btn-outline-danger btn-sm"
+                                    onclick="return confirm('Cancel registration?')">Cancel</button>
+                            </form>
+                            {% elif reg.status == 'cancelled' and not reg.event.is_full %}
+                            <form action="{{ url_for('main.register_event', event_id=reg.event.id) }}" method="POST"
+                                class="inline-form" data-loading-submit="true">
+                                <button type="submit" class="btn btn-outline-light btn-sm">Re-register</button>
+                            </form>
+                            {% elif reg.status == 'cancelled' and reg.event.is_full %}
+                            <span class="text-muted status-soldout-note">Sold out</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center py-4">
+                            <div class="empty-state">
+                                <div class="empty-state-icon">🎫</div>
+                                <div class="empty-state-title">No registrations yet</div>
+                                <p class="empty-state-text">Browse events and reserve your first spot.</p>
+                                <a href="{{ url_for('main.dashboard') }}" class="btn btn-glow btn-sm">Browse Events</a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

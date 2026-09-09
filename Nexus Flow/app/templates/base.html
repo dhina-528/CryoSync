@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Nexus Flow{% endblock %}</title>
+    <meta name="description" content="Nexus Flow – Discover, create, and manage events effortlessly.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=5">
+    <script>
+        (function () {
+            var t = 'dark';
+            try { t = localStorage.getItem('theme') || 'dark'; } catch (e) { }
+            document.documentElement.setAttribute('data-theme', t);
+            document.documentElement.setAttribute('data-bs-theme', t);
+        })();
+    </script>
+</head>
+
+<body>
+    <!-- Unique animated background -->
+    <canvas id="auroraCanvas"></canvas>
+    <canvas id="constellationCanvas"></canvas>
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('main.index') }}">⚡ Nexus Flow</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    {% if current_user.is_authenticated %}
+                    <li class="nav-item">
+                        <span class="nav-link nav-user">👋 {{
+                            current_user.username }}</span>
+                    </li>
+                    {% if current_user.role == 'organizer' %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('events.create_event') }}">✨ Create</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('events.my_events') }}">📋 My Events</a>
+                    </li>
+                    {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('main.dashboard') }}">🏠 Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('main.my_registrations') }}">🎫 Registrations</a>
+                    </li>
+                    {% endif %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('main.profile') }}">👤 Profile</a>
+                    </li>
+                    {% if current_user.is_admin %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('admin.dashboard') }}">🛡️ Admin</a>
+                    </li>
+                    {% endif %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('auth.logout') }}">🚪 Logout</a>
+                    </li>
+                    {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('main.dashboard') }}">🏠 Events</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('auth.login') }}">🔑 Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('auth.register') }}">📝 Register</a>
+                    </li>
+                    {% endif %}
+                    <li class="nav-item d-flex align-items-center">
+                        <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4 app-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Nexus Flow · Built with ❤️</p>
+        </div>
+    </footer>
+
+    <script>
+        // Apply data-width to progress bars
+        document.querySelectorAll('.progress-fill[data-width]').forEach(function (el) {
+            el.style.width = el.getAttribute('data-width') + '%';
+        });
+    </script>
+
+    <!-- Scripts -->
+    <!-- Chatbot Widget -->
+    {% if config['CHATBOT_ENABLED'] %}
+    <div id="chat-widget" class="chat-widget">
+        <!-- Chat Button -->
+        <button id="chat-toggle" class="chat-toggle" onclick="toggleChat()" aria-label="Toggle chat assistant">
+            💬
+        </button>
+
+        <!-- Chat Window -->
+        <div id="chat-window" class="chat-window" role="dialog" aria-label="NexusBot chat window">
+
+            <!-- Header -->
+            <div class="chat-header">
+                <h5>NexusBot</h5>
+                <button class="chat-close" onclick="toggleChat()" aria-label="Close chat">✕</button>
+            </div>
+
+            <!-- Messages Area -->
+            <div id="chat-messages" class="chat-messages">
+                <div class="chat-message bot">
+                    {{ config['CHATBOT_WELCOME_MESSAGE'] }}
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="chat-input-row">
+                <input type="text" id="chat-input" placeholder="Type a message..."
+                    onkeypress="if(event.key === 'Enter') sendMessage()" class="chat-input">
+                <button onclick="sendMessage()" class="chat-send" aria-label="Send message">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleChat() {
+            const window = document.getElementById('chat-window');
+            if (window.style.display === 'none') {
+                window.style.display = 'flex';
+                document.getElementById('chat-input').focus();
+            } else {
+                window.style.display = 'none';
+            }
+        }
+
+        function appendMessage(text, isUser) {
+            const messagesDiv = document.getElementById('chat-messages');
+            const msgDiv = document.createElement('div');
+            msgDiv.textContent = text;
+            msgDiv.className = isUser ? 'chat-message user' : 'chat-message bot';
+
+            messagesDiv.appendChild(msgDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            // Add user message
+            appendMessage(text, true);
+            input.value = '';
+
+            // Loading state (optional enhancement)
+
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': '{{ csrf_token() }}'
+                    },
+                    body: JSON.stringify({ message: text })
+                });
+                const data = await response.json();
+                appendMessage(data.response, false);
+            } catch (error) {
+                appendMessage("Sorry, I'm having trouble connecting right now.", false);
+                console.error('Chat error:', error);
+            }
+        }
+    </script>
+    {% endif %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Theme toggle
+        (function () {
+            var toggle = document.getElementById('themeToggle');
+            var html = document.documentElement;
+
+            function setTheme(theme) {
+                html.setAttribute('data-theme', theme);
+                html.setAttribute('data-bs-theme', theme); // Use Bootstrap 5.3 native theme support
+                try {
+                    localStorage.setItem('theme', theme);
+                } catch (e) { console.warn('LocalStorage access denied'); }
+
+                if (toggle) {
+                    toggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+                }
+            }
+
+            // Initialize
+            var saved = 'dark';
+            try { saved = localStorage.getItem('theme') || 'dark'; } catch (e) { }
+            setTheme(saved);
+
+            if (toggle) {
+                toggle.addEventListener('click', function () {
+                    var current = html.getAttribute('data-theme');
+                    var next = current === 'dark' ? 'light' : 'dark';
+                    setTheme(next);
+                    console.log('Theme toggled to:', next);
+                });
+            } else {
+                console.warn('Theme toggle button not found');
+            }
+        })();
+
+        // ===== AURORA WAVES =====
+        (function () {
+            var c = document.getElementById('auroraCanvas');
+            var ctx = c.getContext('2d');
+            function resize() { c.width = window.innerWidth; c.height = window.innerHeight; }
+            resize(); window.addEventListener('resize', resize);
+
+            var t = 0;
+            var waves = [
+                { color: [124, 58, 237], amp: 80, freq: 0.003, speed: 0.008, yOff: 0.3, width: 200 },
+                { color: [6, 182, 212], amp: 60, freq: 0.004, speed: 0.006, yOff: 0.5, width: 160 },
+                { color: [244, 63, 94], amp: 50, freq: 0.005, speed: 0.01, yOff: 0.7, width: 130 },
+                { color: [245, 158, 11], amp: 40, freq: 0.006, speed: 0.007, yOff: 0.45, width: 100 }
+            ];
+
+            function drawAurora() {
+                ctx.clearRect(0, 0, c.width, c.height);
+                var isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+                var baseAlpha = isDark ? 0.08 : 0.025;
+                t += 1;
+
+                for (var w = 0; w < waves.length; w++) {
+                    var wave = waves[w];
+                    var yBase = c.height * wave.yOff;
+
+                    ctx.beginPath();
+                    ctx.moveTo(0, c.height);
+
+                    for (var x = 0; x <= c.width; x += 3) {
+                        var y = yBase +
+                            Math.sin(x * wave.freq + t * wave.speed) * wave.amp +
+                            Math.sin(x * wave.freq * 0.5 + t * wave.speed * 1.3) * (wave.amp * 0.5) +
+                            Math.cos(x * wave.freq * 0.3 + t * wave.speed * 0.7) * (wave.amp * 0.3);
+                        ctx.lineTo(x, y);
+                    }
+
+                    ctx.lineTo(c.width, c.height);
+                    ctx.closePath();
+
+                    var grad = ctx.createLinearGradient(0, yBase - wave.amp * 2, 0, yBase + wave.width);
+                    var r = wave.color[0], g = wave.color[1], b = wave.color[2];
+                    grad.addColorStop(0, 'rgba(' + r + ',' + g + ',' + b + ',0)');
+                    grad.addColorStop(0.5, 'rgba(' + r + ',' + g + ',' + b + ',' + baseAlpha + ')');
+                    grad.addColorStop(1, 'rgba(' + r + ',' + g + ',' + b + ',0)');
+                    ctx.fillStyle = grad;
+                    ctx.fill();
+                }
+
+                requestAnimationFrame(drawAurora);
+            }
+            drawAurora();
+        })();
+
+        // ===== INTERACTIVE CONSTELLATION =====
+        (function () {
+            var c = document.getElementById('constellationCanvas');
+            var ctx = c.getContext('2d');
+            var mouse = { x: -999, y: -999 };
+            var nodes = [];
+            var spacing = 90;
+            var interactRadius = 150;
+
+            function resize() {
+                c.width = window.innerWidth;
+                c.height = window.innerHeight;
+                buildGrid();
+            }
+
+            function buildGrid() {
+                nodes = [];
+                var cols = Math.ceil(c.width / spacing) + 1;
+                var rows = Math.ceil(c.height / spacing) + 1;
+                for (var row = 0; row < rows; row++) {
+                    for (var col = 0; col < cols; col++) {
+                        var offsetX = (row % 2) * (spacing / 2);
+                        nodes.push({
+                            ox: col * spacing + offsetX,
+                            oy: row * spacing,
+                            x: col * spacing + offsetX,
+                            y: row * spacing,
+                            r: 1.2,
+                            pulse: Math.random() * Math.PI * 2
+                        });
+                    }
+                }
+            }
+
+            resize();
+            window.addEventListener('resize', resize);
+            document.addEventListener('mousemove', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; });
+            document.addEventListener('mouseleave', function () { mouse.x = -999; mouse.y = -999; });
+
+            var time = 0;
+            function draw() {
+                ctx.clearRect(0, 0, c.width, c.height);
+                var isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+                if (!isDark) { requestAnimationFrame(draw); return; }
+                time += 0.02;
+
+                // Update nodes
+                for (var i = 0; i < nodes.length; i++) {
+                    var n = nodes[i];
+                    var dx = mouse.x - n.ox;
+                    var dy = mouse.y - n.oy;
+                    var dist = Math.sqrt(dx * dx + dy * dy);
+                    n.pulse += 0.01;
+
+                    if (dist < interactRadius) {
+                        var force = (1 - dist / interactRadius) * 12;
+                        n.x = n.ox + (dx / dist) * force;
+                        n.y = n.oy + (dy / dist) * force;
+                        n.r = 1.2 + (1 - dist / interactRadius) * 3;
+                    } else {
+                        n.x += (n.ox - n.x) * 0.05;
+                        n.y += (n.oy - n.y) * 0.05;
+                        n.r += (1.2 - n.r) * 0.05;
+                    }
+                }
+
+                // Draw connections
+                for (var i = 0; i < nodes.length; i++) {
+                    for (var j = i + 1; j < nodes.length; j++) {
+                        var dx = nodes[i].x - nodes[j].x;
+                        var dy = nodes[i].y - nodes[j].y;
+                        var dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < spacing * 1.2) {
+                            var mDist1 = Math.sqrt(Math.pow(mouse.x - nodes[i].x, 2) + Math.pow(mouse.y - nodes[i].y, 2));
+                            var mDist2 = Math.sqrt(Math.pow(mouse.x - nodes[j].x, 2) + Math.pow(mouse.y - nodes[j].y, 2));
+                            var closeness = Math.min(mDist1, mDist2);
+                            var alpha = closeness < interactRadius ?
+                                0.03 + (1 - closeness / interactRadius) * 0.12 : 0.015;
+
+                            ctx.beginPath();
+                            ctx.moveTo(nodes[i].x, nodes[i].y);
+                            ctx.lineTo(nodes[j].x, nodes[j].y);
+                            if (closeness < interactRadius) {
+                                var lineGrad = ctx.createLinearGradient(nodes[i].x, nodes[i].y, nodes[j].x, nodes[j].y);
+                                lineGrad.addColorStop(0, 'rgba(124,58,237,' + alpha + ')');
+                                lineGrad.addColorStop(1, 'rgba(6,182,212,' + alpha + ')');
+                                ctx.strokeStyle = lineGrad;
+                            } else {
+                                ctx.strokeStyle = 'rgba(124,58,237,' + alpha + ')';
+                            }
+                            ctx.lineWidth = 0.5;
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                // Draw nodes
+                for (var i = 0; i < nodes.length; i++) {
+                    var n = nodes[i];
+                    var glow = Math.sin(n.pulse) * 0.3 + 0.7;
+                    var mDist = Math.sqrt(Math.pow(mouse.x - n.x, 2) + Math.pow(mouse.y - n.y, 2));
+                    var brightness = mDist < interactRadius ? 0.3 + (1 - mDist / interactRadius) * 0.7 : 0.08 * glow;
+
+                    ctx.beginPath();
+                    ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(196,181,253,' + brightness + ')';
+                    ctx.fill();
+
+                    if (mDist < interactRadius * 0.5) {
+                        ctx.beginPath();
+                        ctx.arc(n.x, n.y, n.r + 4, 0, Math.PI * 2);
+                        ctx.fillStyle = 'rgba(124,58,237,' + (0.08 * (1 - mDist / (interactRadius * 0.5))) + ')';
+                        ctx.fill();
+                    }
+                }
+
+                requestAnimationFrame(draw);
+            }
+            draw();
+        })();
+
+        // Form submit loading state
+        (function () {
+            document.querySelectorAll('form[data-loading-submit="true"]').forEach(function (form) {
+                form.addEventListener('submit', function () {
+                    var submitButton = form.querySelector('button[type="submit"], input[type="submit"], .btn[type="submit"]');
+                    if (submitButton) {
+                        submitButton.classList.add('is-loading');
+                        submitButton.setAttribute('aria-busy', 'true');
+                    }
+                });
+            });
+        })();
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+
+</html>

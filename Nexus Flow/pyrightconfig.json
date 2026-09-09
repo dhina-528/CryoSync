@@ -1,0 +1,19 @@
+{
+    "pythonPlatform": "Windows",
+    "pythonVersion": "3.11",
+    "pythonPath": "c:/Users/KiTE/Desktop/My Projects/SmartCampusEvents/Nexus Flow/venv/Scripts/python.exe",
+    "typeCheckingMode": "basic",
+    "venvPath": "c:/Users/KiTE/Desktop/My Projects/SmartCampusEvents/Nexus Flow",
+    "venv": "venv",
+    "include": [
+        "."
+    ],
+    "exclude": [
+        "venv",
+        "**/venv",
+        "**/__pycache__"
+    ],
+    "extraPaths": [
+        "c:/Users/KiTE/Desktop/My Projects/SmartCampusEvents/Nexus Flow"
+    ]
+}

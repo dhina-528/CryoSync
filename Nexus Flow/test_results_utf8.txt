@@ -1,0 +1,488 @@
+﻿python.exe : test_adm
+in_dashboard_with_log
+in (__main__.FlaskTes
+t.test_admin_dashboar
+d_with_login) ... 
+ERROR
+At line:1 char:1
++ & "venv\Scripts\pyt
+hon.exe" 
+test_routes.py -v > 
+test_results.txt 2>&1
++ ~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~
+    + CategoryInfo   
+           : NotSpe  
+  cified: (test_ad   
+ min_dash...ogin)    
+ ... ERROR:Strin    
+g) [], RemoteExc    
+eption
+    + FullyQualified 
+   ErrorId : Native  
+  CommandError
+ 
+test_chatbot_api (__m
+ain__.FlaskTest.test_
+chatbot_api) ... ok
+test_dashboard (__mai
+n__.FlaskTest.test_da
+shboard) ... C:\Users
+\KiTE\Desktop\My Proj
+ects\SmartCampusEvent
+s\Nexus 
+Flow\app\main.py:77: 
+DeprecationWarning: d
+atetime.datetime.utcn
+ow() is deprecated 
+and scheduled for 
+removal in a future 
+version. Use 
+timezone-aware 
+objects to represent 
+datetimes in UTC: dat
+etime.datetime.now(da
+tetime.UTC).
+  query = Event.query
+.filter(Event.date 
+>= datetime.utcnow())
+ok
+test_index (__main__.
+FlaskTest.test_index)
+ ... ok
+test_login_page (__ma
+in__.FlaskTest.test_l
+ogin_page) ... ok
+test_register_page (_
+_main__.FlaskTest.tes
+t_register_page) ... 
+ok
+
+=====================
+=====================
+=====================
+=======
+ERROR: test_admin_das
+hboard_with_login (__
+main__.FlaskTest.test
+_admin_dashboard_with
+_login)
+---------------------
+---------------------
+---------------------
+-------
+Traceback (most 
+recent call last):
+  File "C:\Users\KiTE
+\Desktop\My Projects\
+SmartCampusEvents\Nex
+us Flow\venv\Lib\site
+-packages\sqlalchemy\
+engine\base.py", 
+line 1967, in 
+_exec_single_context
+    self.dialect.do_e
+xecute(
+    ~~~~~~~~~~~~~~~~~
+~~~~~~^
+        cursor, 
+str_statement, effect
+ive_parameters, 
+context
+        ^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\KiTE
+\Desktop\My Projects\
+SmartCampusEvents\Nex
+us Flow\venv\Lib\site
+-packages\sqlalchemy\
+engine\default.py", 
+line 952, in 
+do_execute
+    cursor.execute(st
+atement, parameters)
+    ~~~~~~~~~~~~~~^^^
+^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityErro
+r: UNIQUE constraint 
+failed: user.username
+
+The above exception 
+was the direct cause 
+of the following 
+exception:
+
+Traceback (most 
+recent call last):
+  File "C:\Users\KiTE
+\Desktop\My Projects\
+SmartCampusEvents\Nex
+us Flow\test_routes.p
+y", line 44, in test_
+admin_dashboard_with_
+login
+    
+db.session.commit()
+    
+~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\KiTE
+\Desktop\My Projects\
+SmartCampusEvents\Nex
+us Flow\venv\Lib\site
+-packages\sqlalchemy\
+orm\scoping.py", 
+line 597, in commit
+    return self._prox
+ied.commit()
+           ~~~~~~~~~~
+~~~~~~~~~~^^
+  File "C:\Users\KiTE
+\Desktop\My Projects\
+SmartCampusEvents\Nex
+us Flow\venv\Lib\site
+-packages\sqlalchemy\
+orm\session.py", 
+line 2030, in commit
+    trans.commit(_to_
+root=True)
+    ~~~~~~~~~~~~^^^^^
+^^^^^^^^^^
+  File "<string>", 
+line 2, in commit
+  File "C:\Users\KiTE
+\Desktop\My Projects\
+SmartCampusEvents\Nex
+us Flow\venv\Lib\site
+-packages\sqlalchemy\
+orm\state_changes.py"
+, line 137, in _go
+    ret_value = 
+fn(self, *arg, **kw)
+  File "C:\Users\KiTE
+\Desktop\My Projects\
+SmartCampusEvents\Nex
+us Flow\venv\Lib\site
+-packages\sqlalchemy\
+orm\session.py", 
+line 1311, in commit
+    
+self._prepare_impl()
+    
+~~~~~~~~~~~~~~~~~~^^
+  File "<string>", 
+line 2, in 
+_prepare_impl
+  File "C:\Users\KiTE
+\Desktop\My Projects\
+SmartCampusEvents\Nex
+us Flow\venv\Lib\site
+-packages\sqlalchemy\
+orm\state_changes.py"
+, line 137, in _go
+    ret_value = 
+fn(self, *arg, **kw)
+  File "C:\Users\KiTE
+\Desktop\My Projects\
+SmartCampusEvents\Nex
+us Flow\venv\Lib\site
+-packages\sqlalchemy\
+orm\session.py", 
+line 1286, in 
+_prepare_impl
+    
+self.session.flush()
+    
+~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\KiTE
+\Desktop\My Projects\
+SmartCampusEvents\Nex
+us Flow\venv\Lib\site
+-packages\sqlalchemy\
+orm\session.py", 
+line 4331, in flush
+    
+self._flush(objects)
+    
+~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\KiTE
+\Desktop\My Projects\
+SmartCampusEvents\Nex
+us Flow\venv\Lib\site
+-packages\sqlalchemy\
+orm\session.py", 
+line 4466, in _flush
+    with 
+util.safe_reraise():
+         
+~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\KiTE
+\Desktop\My Projects\
+SmartCampusEvents\Nex
+us Flow\venv\Lib\site
+-packages\sqlalchemy\
+util\langhelpers.py",
+ line 224, in 
+__exit__
+    raise exc_value.w
+ith_traceback(exc_tb)
+  File "C:\Users\KiTE
+\Desktop\My Projects\
+SmartCampusEvents\Nex
+us Flow\venv\Lib\site
+-packages\sqlalchemy\
+orm\session.py", 
+line 4427, in _flush
+    flush_context.exe
+cute()
+    ~~~~~~~~~~~~~~~~~
+~~~~^^
+  File "C:\Users\KiTE
+\Desktop\My Projects\
+SmartCampusEvents\Nex
+us Flow\venv\Lib\site
+-packages\sqlalchemy\
+orm\unitofwork.py", 
+line 466, in execute
+    rec.execute(self)
+    ~~~~~~~~~~~^^^^^^
+  File "C:\Users\KiTE
+\Desktop\My Projects\
+SmartCampusEvents\Nex
+us Flow\venv\Lib\site
+-packages\sqlalchemy\
+orm\unitofwork.py", 
+line 642, in execute
+    util.preloaded.or
+m_persistence.save_ob
+j(
+    ~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
+~^
+        self.mapper,
+        ^^^^^^^^^^^^
+        uow.states_fo
+r_mapper_hierarchy(se
+lf.mapper, False, 
+False),
+        ^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^
+^^^^
+        uow,
+        ^^^^
+    )
+    ^
+  File "C:\Users\KiTE
+\Desktop\My Projects\
+SmartCampusEvents\Nex
+us Flow\venv\Lib\site
+-packages\sqlalchemy\
+orm\persistence.py", 
+line 93, in save_obj
+    _emit_insert_stat
+ements(
+    ~~~~~~~~~~~~~~~~~
+~~~~~~^
+        base_mapper,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        insert,
+        ^^^^^^^
+    )
+    ^
+  File "C:\Users\KiTE
+\Desktop\My Projects\
+SmartCampusEvents\Nex
+us Flow\venv\Lib\site
+-packages\sqlalchemy\
+orm\persistence.py", 
+line 1233, in _emit_i
+nsert_statements
+    result = 
+connection.execute(
+        statement,
+        params,
+        execution_opt
+ions=execution_option
+s,
+    )
+  File "C:\Users\KiTE
+\Desktop\My Projects\
+SmartCampusEvents\Nex
+us Flow\venv\Lib\site
+-packages\sqlalchemy\
+engine\base.py", 
+line 1419, in execute
+    return meth(
+        self,
+        
+distilled_parameters,
+        
+execution_options or 
+NO_OPTIONS,
+    )
+  File "C:\Users\KiTE
+\Desktop\My Projects\
+SmartCampusEvents\Nex
+us Flow\venv\Lib\site
+-packages\sqlalchemy\
+sql\elements.py", 
+line 527, in _execute
+_on_connection
+    return connection
+._execute_clauseeleme
+nt(
+           ~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
+~~^
+        self, 
+distilled_params, 
+execution_options
+        ^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^
+    )
+    ^
+  File "C:\Users\KiTE
+\Desktop\My Projects\
+SmartCampusEvents\Nex
+us Flow\venv\Lib\site
+-packages\sqlalchemy\
+engine\base.py", 
+line 1641, in _execut
+e_clauseelement
+    ret = self._execu
+te_context(
+        dialect,
+    ...<8 lines>...
+        
+cache_hit=cache_hit,
+    )
+  File "C:\Users\KiTE
+\Desktop\My Projects\
+SmartCampusEvents\Nex
+us Flow\venv\Lib\site
+-packages\sqlalchemy\
+engine\base.py", 
+line 1846, in 
+_execute_context
+    return self._exec
+_single_context(
+           ~~~~~~~~~~
+~~~~~~~~~~~~~~~^
+        dialect, 
+context, statement, 
+parameters
+        ^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^
+^^^^^
+    )
+    ^
+  File "C:\Users\KiTE
+\Desktop\My Projects\
+SmartCampusEvents\Nex
+us Flow\venv\Lib\site
+-packages\sqlalchemy\
+engine\base.py", 
+line 1986, in 
+_exec_single_context
+    self._handle_dbap
+i_exception(
+    ~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~^
+        e, 
+str_statement, effect
+ive_parameters, 
+cursor, context
+        ^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\KiTE
+\Desktop\My Projects\
+SmartCampusEvents\Nex
+us Flow\venv\Lib\site
+-packages\sqlalchemy\
+engine\base.py", 
+line 2363, in _handle
+_dbapi_exception
+    raise sqlalchemy_
+exception.with_traceb
+ack(exc_info[2]) 
+from e
+  File "C:\Users\KiTE
+\Desktop\My Projects\
+SmartCampusEvents\Nex
+us Flow\venv\Lib\site
+-packages\sqlalchemy\
+engine\base.py", 
+line 1967, in 
+_exec_single_context
+    self.dialect.do_e
+xecute(
+    ~~~~~~~~~~~~~~~~~
+~~~~~~^
+        cursor, 
+str_statement, effect
+ive_parameters, 
+context
+        ^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\KiTE
+\Desktop\My Projects\
+SmartCampusEvents\Nex
+us Flow\venv\Lib\site
+-packages\sqlalchemy\
+engine\default.py", 
+line 952, in 
+do_execute
+    cursor.execute(st
+atement, parameters)
+    ~~~~~~~~~~~~~~^^^
+^^^^^^^^^^^^^^^^^^^^
+sqlalchemy.exc.Integr
+ityError: (sqlite3.In
+tegrityError) UNIQUE 
+constraint failed: 
+user.username
+[SQL: INSERT INTO 
+user (username, 
+email, 
+password_hash, role, 
+bio, avatar_file, 
+interests) VALUES 
+(?, ?, ?, ?, ?, ?, 
+?)]
+[parameters: 
+('testadmin', 'testad
+min@example.com', 'sc
+rypt:32768:8:1$al2iXJ
+C3IoWb7TY4$ccb3b937a8
+3d01679da727f7a07a314
+2756f6c83142cce92b28f
+fef799efebb69630b2504
+e50bbf8d2428b0e0a440a
+1b91bebf606a64ae27ae8
+594113e6fed57', 
+'admin', '', 'default
+_avatar.png', '')]
+(Background on this 
+error at: https://sql
+alche.me/e/20/gkpj)
+
+---------------------
+---------------------
+---------------------
+-------
+Ran 6 tests in 0.618s
+
+FAILED (errors=1)

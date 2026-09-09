@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header page-header-glow d-flex justify-content-between align-items-center mb-3">
+    <h1>🔥 Upcoming Events</h1>
+</div>
+
+{% if recommended_events %}
+<div class="mb-5">
+    <h4 class="mb-3">❤️ Recommended for You</h4>
+    <div class="row">
+        {% for event in recommended_events %}
+        <div class="col-md-3 mb-3">
+            <div class="card glass-card h-100 recommended-card">
+                {% if event.image_filename %}
+                <img src="{{ url_for('events.uploaded_file', filename=event.image_filename) }}"
+                    class="card-img-top recommended-image" alt="{{ event.title }}">
+                {% endif %}
+                <div class="card-body p-3">
+                    <h5 class="card-title fs-6">{{ event.title }}</h5>
+                    <p class="card-text small text-muted mb-2">📅 {{ event.date.strftime('%b %d') }}</p>
+                    <a href="{{ url_for('events.event_detail', event_id=event.id) }}"
+                        class="btn btn-sm btn-outline-light w-100 stretched-link">View</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<!-- Search & Filter Bar -->
+<div class="card glass-card mb-4 filter-card">
+    <div class="card-body p-3">
+        <form method="GET" action="{{ url_for('main.dashboard') }}">
+            <div class="row g-2 align-items-end">
+                <div class="col-md-4 search-group">
+                    <label class="form-label">🔍 Search</label>
+                    <input type="text" name="search" id="searchInput" class="form-control"
+                        placeholder="Search events..." value="{{ search }}" autocomplete="off">
+                    <div id="searchSuggestions" class="search-suggestions">
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">📁 Category</label>
+                    <select name="category" class="form-select">
+                        <option value="">All</option>
+                        {% for val, label in categories %}
+                        <option value="{{ val }}" {% if selected_category==val %}selected{% endif %}>{{ label }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">📍 Venue</label>
+                    <select name="venue" class="form-select">
+                        <option value="">All</option>
+                        {% for v in venues %}
+                        <option value="{{ v }}" {% if selected_venue==v %}selected{% endif %}>{{ v }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">📊 Sort By</label>
+                    <select name="sort" class="form-select">
+                        <option value="date" {% if selected_sort=='date' %}selected{% endif %}>📅 Date</option>
+                        <option value="newest" {% if selected_sort=='newest' %}selected{% endif %}>🆕 Newest</option>
+                        <option value="popular" {% if selected_sort=='popular' %}selected{% endif %}>🔥 Popular</option>
+                        <option value="name" {% if selected_sort=='name' %}selected{% endif %}>🔤 Name</option>
+                    </select>
+                </div>
+                <div class="col-md-2 d-flex gap-2">
+                    <button type="submit" class="btn btn-glow btn-sm flex-grow-1">Filter</button>
+                    <a href="{{ url_for('main.dashboard') }}" class="btn btn-outline-light btn-sm">Clear</a>
+                </div>
+            </div>
+            <!-- Date Range Row -->
+            <div class="row g-2 mt-2">
+                <div class="col-md-3">
+                    <label class="form-label">📅 From</label>
+                    <input type="date" name="date_from" class="form-control" value="{{ date_from }}">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">📅 To</label>
+                    <input type="date" name="date_to" class="form-control" value="{{ date_to }}">
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="row">
+    {% for event in events %}
+    <div class="col-md-4 mb-4">
+        <div class="card glass-card h-100">
+            {% if event.image_filename %}
+            <img src="{{ url_for('events.uploaded_file', filename=event.image_filename) }}"
+                class="card-img-top event-image" alt="{{ event.title }}">
+            {% endif %}
+            <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <span class="badge bg-accent category-badge">{{ event.category|upper }}</span>
+                    <div>
+                        {% if event.avg_rating %}
+                        <span class="badge badge-rating">⭐ {{
+                            event.avg_rating }}</span>
+                        {% endif %}
+                        {% if event.is_full %}
+                        <span class="badge badge-soldout">SOLD
+                            OUT</span>
+                        {% elif event.capacity %}
+                        <span class="badge badge-spots">{{
+                            event.spots_left }} spots left</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <h3 class="card-title">{{ event.title }}</h3>
+                <h6 class="card-subtitle mb-2">📅 {{ event.date.strftime('%b %d, %Y') }} · 📍 {{ event.venue }}</h6>
+                <p class="card-text flex-grow-1">{{ event.description[:100] }}{% if event.description|length > 100
+                    %}...{% endif %}</p>
+                <div class="d-flex gap-2 mt-auto">
+                    <a href="{{ url_for('events.event_detail', event_id=event.id) }}"
+                        class="btn btn-outline-light btn-sm flex-grow-1">View Details</a>
+                    {% if current_user.is_authenticated and current_user.role == 'student' %}
+                    {% if event.id in user_registrations %}
+                    <button class="btn btn-success btn-sm disabled">✅ Registered</button>
+                    {% elif event.is_full %}
+                    <button class="btn btn-outline-danger btn-sm disabled">Sold Out</button>
+                    {% else %}
+                    <form action="{{ url_for('main.register_event', event_id=event.id) }}" method="POST">
+                        <button type="submit" class="btn btn-glow btn-sm">Register</button>
+                    </form>
+                    {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+            <div class="card-footer">
+                👤 {{ event.organizer.username }}
+                {% if event.capacity %}· 👥 {{ event.registered_count }}/{{ event.capacity }}{% endif %}
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12 text-center py-5">
+        <h3 class="text-muted mb-3">No events found</h3>
+        {% if search or selected_category or selected_venue %}
+        <p class="text-muted">Try adjusting your filters</p>
+        <a href="{{ url_for('main.dashboard') }}" class="btn btn-glow mt-2">Clear Filters</a>
+        {% else %}
+        <p class="text-muted">Check back soon!</p>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Search Autocomplete Script -->
+<script>
+    const searchInput = document.getElementById('searchInput');
+    const suggestions = document.getElementById('searchSuggestions');
+    let debounceTimer;
+
+    if (searchInput) {
+        searchInput.addEventListener('input', function () {
+            clearTimeout(debounceTimer);
+            const q = this.value.trim();
+            if (q.length < 2) { suggestions.style.display = 'none'; return; }
+            debounceTimer = setTimeout(() => {
+                fetch('/api/search_suggestions?q=' + encodeURIComponent(q))
+                    .then(r => r.json())
+                    .then(data => {
+                        if (data.length === 0) { suggestions.style.display = 'none'; return; }
+                        suggestions.innerHTML = data.map(e =>
+                            `<a href="/events/event/${e.id}" class="search-suggestion-item">
+                                <strong>${e.title}</strong> <small class="text-muted">${e.date}</small>
+                            </a>`
+                        ).join('');
+                        suggestions.style.display = 'block';
+                    });
+            }, 300);
+        });
+
+        document.addEventListener('click', function (e) {
+            if (!searchInput.contains(e.target) && !suggestions.contains(e.target)) {
+                suggestions.style.display = 'none';
+            }
+        });
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+    <!-- Left Column: Profile Card & Actions -->
+    <div class="col-md-4 mb-4">
+        <div class="card glass-card text-center h-100">
+            <div class="card-body">
+                <div class="position-relative d-inline-block mb-3">
+                    <img src="{{ url_for('static', filename='profile_pics/' + current_user.avatar_file) }}" 
+                         alt="Profile" 
+                         class="rounded-circle profile-avatar">
+                    <span class="position-absolute bottom-0 end-0 badge rounded-pill bg-accent role-pill">
+                        {{ current_user.role|upper }}
+                    </span>
+                </div>
+                <h3>{{ current_user.username }}</h3>
+                <p class="text-muted">{{ current_user.email }}</p>
+                
+                {% if current_user.interests %}
+                <div class="mt-3">
+                    {% for interest in current_user.interests.split(',') %}
+                    <span class="badge me-1 mb-1 interest-pill">{{ interest }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                
+                <hr class="my-4">
+                
+                <div class="d-grid gap-2">
+                    <form action="{{ url_for('main.switch_role') }}" method="POST" data-loading-submit="true">
+                        <button type="submit" class="btn btn-outline-light w-100">
+                            Switch to {% if current_user.role == 'student' %}Organizer{% else %}Student{% endif %}
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Edit Form -->
+    <div class="col-md-8">
+        <div class="card glass-card mb-4">
+            <div class="card-body p-4">
+                <h4 class="mb-4">✏️ Edit Profile</h4>
+                <form method="POST" action="" enctype="multipart/form-data" data-loading-submit="true">
+                    {{ form.hidden_tag() }}
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form.username.label(class="form-label") }}
+                            {{ form.username(class="form-control") }}
+                            <small class="field-help">Visible to other users on event pages.</small>
+                            {% for error in form.username.errors %}
+                            <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form.avatar.label(class="form-label") }}
+                            {{ form.avatar(class="form-control") }}
+                            <small class="field-help">Recommended square image (JPG/PNG).</small>
+                            {% for error in form.avatar.errors %}
+                            <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ form.bio.label(class="form-label") }}
+                        {{ form.bio(class="form-control", rows="3") }}
+                        <small class="field-help">Tell people about your interests in one short paragraph.</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">❤️ Interests</label>
+                        <div class="form-section">
+                                <div class="d-flex flex-wrap gap-3">
+                                    {% for subfield in form.interests %}
+                                    <div class="form-check">
+                                        {{ subfield(class="form-check-input") }}
+                                        {{ subfield.label(class="form-check-label") }}
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                        </div>
+                        <small class="field-help">Pick topics to improve recommendations on your dashboard.</small>
+                    </div>
+
+                    <div class="d-flex justify-content-end">
+                        {{ form.submit(class="btn btn-glow px-4") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card glass-card">
+            <div class="card-body p-4">
+                <h4 class="mb-3">📜 Recent Activity</h4>
+                {% if activities %}
+                <div class="list-group list-group-flush bg-transparent">
+                    {% for item in activities %}
+                    <div class="list-group-item bg-transparent border-bottom border-light text-light px-0 py-3">
+                        <div class="d-flex w-100 justify-content-between align-items-center">
+                            <div>
+                                {% if current_user.role == 'organizer' %}
+                                    <h5 class="mb-1"><a href="{{ url_for('events.event_detail', event_id=item.id) }}" class="text-decoration-none link-accent">{{ item.title }}</a></h5>
+                                    <small class="text-muted">Created {{ item.created_at.strftime('%b %d, %Y') }}</small>
+                                {% else %}
+                                    <h5 class="mb-1"><a href="{{ url_for('events.event_detail', event_id=item.event.id) }}" class="text-decoration-none link-accent">{{ item.event.title }}</a></h5>
+                                    <small class="text-muted">Registered {{ item.timestamp.strftime('%b %d, %Y') }}</small>
+                                {% endif %}
+                            </div>
+                            
+                            {% if current_user.role == 'organizer' %}
+                                <span class="badge bg-success rounded-pill">{{ item.registered_count }} Attendees</span>
+                            {% else %}
+                                <span class="badge {% if item.status == 'registered' %}bg-success{% elif item.status == 'waitlisted' %}bg-warning text-dark{% else %}bg-danger{% endif %} rounded-pill">
+                                    {{ item.status|upper }}
+                                </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <div class="empty-state-icon">🧭</div>
+                    <div class="empty-state-title">No recent activity yet</div>
+                    <p class="empty-state-text">Create an event or register for one to see your timeline here.</p>
+                    <a href="{{ url_for('main.dashboard') }}" class="btn btn-glow btn-sm">Explore Events</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

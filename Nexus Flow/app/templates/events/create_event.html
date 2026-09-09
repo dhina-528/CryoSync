@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card glass-card">
+            <div class="card-body p-4">
+                <h2 class="card-title text-center mb-4">{% if editing %}✏️ Edit Event{% else %}✨ Create Event{% endif %}
+                </h2>
+                <form method="POST" action="" enctype="multipart/form-data" data-loading-submit="true">
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        {{ form.title.label(class="form-label") }}
+                        {{ form.title(class="form-control", placeholder="e.g. Hackathon 2026") }}
+                        <small class="field-help">Pick a clear and short event name.</small>
+                        {% for error in form.title.errors %}
+                        <div class="field-error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.description.label(class="form-label") }}
+                        {{ form.description(class="form-control", rows="4", placeholder="Tell people what this event is
+                        about...") }}
+                        <small class="field-help">Include agenda, audience, and what participants should expect.</small>
+                        {% for error in form.description.errors %}
+                        <div class="field-error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form.date.label(class="form-label") }}
+                            {{ form.date(class="form-control", type="date") }}
+                            <small class="field-help">Use the official event date.</small>
+                            {% for error in form.date.errors %}
+                            <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form.venue.label(class="form-label") }}
+                            {{ form.venue(class="form-control", placeholder="e.g. Seminar Hall A") }}
+                            <small class="field-help">Add building/room to reduce confusion.</small>
+                            {% for error in form.venue.errors %}
+                            <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form.category.label(class="form-label") }}
+                            {{ form.category(class="form-select") }}
+                            <small class="field-help">This controls where your event appears in filters.</small>
+                            {% for error in form.category.errors %}
+                            <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form.capacity.label(class="form-label") }}
+                            {{ form.capacity(class="form-control", placeholder="Leave blank for unlimited") }}
+                            <small class="field-help">Set max attendees, or leave empty for no limit.</small>
+                            {% for error in form.capacity.errors %}
+                            <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        {{ form.image.label(class="form-label") }}
+                        {{ form.image(class="form-control", accept="image/*") }}
+                        {% for error in form.image.errors %}
+                        <div class="field-error">{{ error }}</div>
+                        {% endfor %}
+                        <small class="field-help">Optional banner image (JPG, PNG, GIF, WebP — max 8MB).</small>
+                    </div>
+                    <div class="d-grid gap-2 mt-3">
+                        {{ form.submit(class="btn btn-glow btn-lg") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

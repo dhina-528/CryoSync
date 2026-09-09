@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}✅ Check-In — Nexus Flow{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card glass-card text-center">
+            <div class="card-body p-4">
+                {% if registration.status == 'registered' %}
+                <div class="display-1">✅</div>
+                <h2 class="mt-2 status-success">Valid Ticket!</h2>
+                {% else %}
+                <div class="display-1">❌</div>
+                <h2 class="mt-2 status-danger">Ticket Cancelled</h2>
+                {% endif %}
+
+                <div class="text-start mt-4 p-3 meta-panel">
+                    <h4 class="link-accent">{{ registration.event.title }}</h4>
+                    <p class="mb-1">👤 <strong>Attendee:</strong> {{ registration.student.username }}</p>
+                    <p class="mb-1">📧 <strong>Email:</strong> {{ registration.student.email }}</p>
+                    <p class="mb-1">📅 <strong>Event Date:</strong>
+                        {{ registration.event.date.strftime('%B %d, %Y') }}</p>
+                    <p class="mb-0">📍 <strong>Venue:</strong> {{ registration.event.venue }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
